@@ -1,0 +1,169 @@
+---
+
+---
+
+<section id="nosotros" class="section about">
+  <div class="container about-grid">
+    <div class="about-image animate">
+      <img
+        src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
+        alt="Sobre nosotros"
+      />
+      <div class="experience-badge glass">
+        <span class="num">15+</span>
+        <span class="text">Años de Innovación</span>
+      </div>
+    </div>
+
+    <div class="about-content animate">
+      <span class="sub">Quiénes Somos</span>
+      <h2>
+        Ayudamos a las empresas a <span>evolucionar</span> en la era digital
+      </h2>
+      <p>
+        Nuestra misión es proporcionar soluciones tecnológicas que no solo
+        funcionen, sino que también inspiren. Creemos que el buen diseño es la
+        clave para la eficiencia.
+      </p>
+
+      <ul class="features">
+        <li>
+          <div class="icon">✓</div>
+          <div>
+            <strong>Diseño Centrado en el Usuario</strong>
+            <p>Priorizamos la experiencia de tus clientes en cada detalle.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon">✓</div>
+          <div>
+            <strong>Tecnología de Vanguardia</strong>
+            <p>Utilizamos las herramientas más modernas del mercado.</p>
+          </div>
+        </li>
+      </ul>
+
+      <a href="#" class="btn btn-primary">Conoce nuestro equipo</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5rem;
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .about-image img {
+    border-radius: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+  }
+
+  .experience-badge {
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+    padding: 2rem;
+    border-radius: 2rem;
+    text-align: center;
+    width: 180px;
+  }
+
+  .experience-badge .num {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .experience-badge .text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .sub {
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-content h2 span {
+    color: var(--primary);
+  }
+
+  .about-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .features {
+    padding: 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .features li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .features .icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    font-weight: bold;
+  }
+
+  .features strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .features p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid {
+      gap: 3rem;
+    }
+    .experience-badge {
+      right: 0;
+      top: -1rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-image {
+      order: 2;
+      margin-top: 4rem;
+    }
+  }
+</style>

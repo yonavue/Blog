@@ -1,0 +1,267 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+
+const team = [
+  {
+    name: "Elena Rodríguez",
+    role: "CEO & Fundadora",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    name: "Marco Silva",
+    role: "Director de Tecnología",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    name: "Sofía Méndez",
+    role: "Directora Creativa",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400",
+  },
+];
+---
+
+<MainLayout title="Nosotros | Modern Corporate">
+  <header>
+    <Navbar />
+  </header>
+
+  <main>
+    <section class="about-hero page-header">
+      <div class="container animate">
+        <span class="badge">Nuestra Historia</span>
+        <h1>Pasión por la <span>Innovación</span></h1>
+        <p>
+          Desde 2015, transformando ideas en soluciones digitales que impulsan
+          el crecimiento empresarial.
+        </p>
+      </div>
+    </section>
+
+    <section class="section history">
+      <div class="container grid-2">
+        <div class="content animate">
+          <h2>Más de una década de <span>Excelencia</span></h2>
+          <p>
+            Nuestra trayectoria comenzó con una visión simple: hacer que la
+            tecnología fuera accesible y elegante para todos. A lo largo de los
+            años, hemos evolucionado, pero nuestros valores fundamentales
+            permanecen intactos.
+          </p>
+          <div class="stats grid">
+            <div class="stat">
+              <h3>10+</h3>
+              <p>Años Experiencia</p>
+            </div>
+            <div class="stat">
+              <h3>500+</h3>
+              <p>Proyectos Listos</p>
+            </div>
+          </div>
+        </div>
+        <div class="image-box animate">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800"
+            alt="Equipo trabajando"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section mission-vision">
+      <div class="container grid-2">
+        <div class="card glass animate">
+          <div class="icon">🎯</div>
+          <h3>Misión</h3>
+          <p>
+            Capacitar a las empresas mediante el desarrollo de herramientas
+            digitales estratégicas que mejoren su competitividad y conexión con
+            los usuarios.
+          </p>
+        </div>
+        <div class="card glass animate">
+          <div class="icon">✨</div>
+          <h3>Visión</h3>
+          <p>
+            Ser el referente global en diseño y tecnología minimalista,
+            destacando por nuestra ética, innovación constante y compromiso con
+            el éxito del cliente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2>Nuestro <span>Equipo</span></h2>
+          <p>Las mentes brillantes detrás de cada solución.</p>
+        </div>
+        <div class="team-grid grid">
+          {
+            team.map((member) => (
+              <div class="team-card animate">
+                <div class="member-image">
+                  <img src={member.image} alt={member.name} />
+                </div>
+                <div class="member-info">
+                  <h4>{member.name}</h4>
+                  <p>{member.role}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <div class="cta-card glass text-center animate">
+          <h2>¿Listo para empezar tu <span>viaje digital</span>?</h2>
+          <p>Hablemos de cómo podemos ayudarte a alcanzar tus objetivos.</p>
+          <a href="/contact" class="btn btn-primary">Contáctanos Hoy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  .page-header {
+    padding: 160px 0 80px;
+    background: radial-gradient(
+      circle at top right,
+      rgba(37, 99, 235, 0.05),
+      transparent
+    );
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .page-header h1 span {
+    color: var(--primary);
+  }
+  .page-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2rem;
+  }
+
+  .stat h3 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+  .stat p {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .image-box img {
+    border-radius: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .mission-vision .card {
+    padding: 3rem;
+    border-radius: 2rem;
+    text-align: center;
+  }
+
+  .mission-vision .icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+  .mission-vision h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .team-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .member-image {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .member-info h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+  .member-info p {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .cta-card {
+    padding: 4rem;
+    border-radius: 3rem;
+    background: linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.05) 0%,
+      rgba(56, 189, 248, 0.05) 100%
+    );
+  }
+
+  .text-center {
+    text-align: center;
+  }
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  @media (max-width: 768px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .page-header h1 {
+      font-size: 2.5rem;
+    }
+    .cta-card {
+      padding: 3rem 1.5rem;
+    }
+  }
+</style>

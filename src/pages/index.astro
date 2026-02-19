@@ -1,11 +1,111 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Hero from "../components/ui/Hero.astro";
+import FeaturedProducts from "../components/product/FeaturedProducts.astro";
+import LatestPosts from "../components/post/LatestPosts.astro";
+import AboutBrief from "../components/ui/AboutBrief.astro";
+import Footer from "../components/layout/Footer.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout>
+  <header>
+    <Navbar />
+  </header>
+
+  <main>
+    <Hero />
+    <section id="nosotros">
+      <AboutBrief />
+    </section>
+    <FeaturedProducts />
+    <LatestPosts />
+
+    <!-- Newsletter Section (Bonus) -->
+    <section class="section newsletter">
+      <div class="container newsletter-card animate">
+        <div class="newsletter-content">
+          <h2>Únete a nuestra <span>comunidad</span></h2>
+          <p>
+            Recibe las últimas noticias, lanzamientos y ofertas exclusivas
+            directamente en tu correo electrónico.
+          </p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Tu correo electrónico" required />
+            <button type="submit" class="btn btn-dark">Suscribirse</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  .newsletter {
+    padding-bottom: 120px;
+  }
+
+  .newsletter-card {
+    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+    padding: 4rem;
+    border-radius: 2rem;
+    color: white;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+  }
+
+  .newsletter-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    font-size: 1rem;
+  }
+
+  .btn-dark {
+    background: var(--bg-dark);
+    color: white;
+    border: none;
+  }
+
+  .btn-dark:hover {
+    background: #000;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .newsletter-card {
+      padding: 2.5rem 1.5rem;
+    }
+    .newsletter-form {
+      flex-direction: column;
+    }
+    .newsletter-content h2 {
+      font-size: 2rem;
+    }
+  }
+</style>

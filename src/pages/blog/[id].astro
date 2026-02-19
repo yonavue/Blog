@@ -1,0 +1,590 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import { BlogService } from "../../services/blog.service";
+import { API_BASE_URL } from "../../services/api";
+
+export async function getStaticPaths() {
+  const posts = await BlogService.getPosts(100);
+  return posts.map((post) => ({
+    params: { id: post.post_id.toString() },
+  }));
+}
+
+const { id } = Astro.params;
+const post = await BlogService.getPostById(id as string);
+const recentPosts = await BlogService.getPosts(4);
+const relatedPosts = recentPosts
+  .filter((p) => p.post_id.toString() !== id)
+  .slice(0, 3);
+
+const getImageUrl = (imgId: string | null) => {
+  if (!imgId)
+    return "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1200";
+  return `${API_BASE_URL}/assets/${imgId}`;
+};
+---
+
+<MainLayout title={post.title}>
+  <header>
+    <Navbar />
+  </header>
+
+  <main>
+    <article class="post-detail-container">
+      <!-- Breadcrumb / Label -->
+      <div class="container narrow">
+        <div class="article-label-header animate">
+          <a href="/blog" class="back-link">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              ><line x1="19" y1="12" x2="5" y2="12"></line><polyline
+                points="12 19 5 12 12 5"></polyline></svg
+            >
+            ARTICLE
+          </a>
+          <div class="header-actions">
+            <button class="action-btn"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                ></path></svg
+              ></button
+            >
+            <button class="action-btn"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><circle cx="18" cy="5" r="3"></circle><circle
+                  cx="6"
+                  cy="12"
+                  r="3"></circle><circle cx="18" cy="19" r="3"></circle><line
+                  x1="8.59"
+                  y1="13.51"
+                  x2="15.42"
+                  y2="17.49"></line><line
+                  x1="15.41"
+                  y1="6.51"
+                  x2="8.59"
+                  y2="10.49"></line></svg
+              ></button
+            >
+          </div>
+        </div>
+
+        <div class="post-hero animate">
+          <img src={getImageUrl(post.thumbnail)} alt={post.title} />
+        </div>
+
+        <div class="post-header-info animate">
+          <div class="meta-tags">
+            <span class="badge-primary">TECHNOLOGY</span>
+            <span class="read-time">• 5 min read</span>
+          </div>
+          <h1>{post.title}</h1>
+
+          <div class="author-box">
+            <img
+              src="https://i.pravatar.cc/150?u=alex"
+              alt="Author"
+              class="author-img"
+            />
+            <div class="author-info">
+              <span class="author-name">Alex Rivera</span>
+              <span class="post-date"
+                >{new Date(post.date_created).toLocaleDateString()}</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="post-body animate" set:html={post.content} />
+
+        <div class="post-tags animate">
+          <span class="tag">UI/UX</span>
+          <span class="tag">Design Trends</span>
+          <span class="tag">Mobile</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Related Articles Section -->
+    <section class="related-section">
+      <div class="container narrow">
+        <h2 class="section-title">Related Articles</h2>
+        <div class="related-grid animate">
+          {
+            relatedPosts.map((rp) => (
+              <a href={`/blog/${rp.post_id}`} class="related-card">
+                <div class="rc-image">
+                  <img src={getImageUrl(rp.thumbnail)} alt={rp.title} />
+                </div>
+                <div class="rc-content">
+                  <span class="rc-category">TRENDS</span>
+                  <h3>{rp.title}</h3>
+                  <span class="rc-date">
+                    {new Date(rp.date_created).toLocaleDateString()}
+                  </span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+        <div class="view-all-box animate">
+          <a href="/blog" class="btn-outline">View All Articles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscription Box -->
+    <section class="section subscribe-section">
+      <div class="container narrow">
+        <div class="subscribe-card animate">
+          <h2>Love this content?</h2>
+          <p>Join 10,000+ designers getting weekly insights.</p>
+          <form class="subscribe-form">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit">Subscribe Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav">
+      <a href="/" class="nav-item">
+        <span class="icon">🏠</span>
+        <span class="label">Home</span>
+      </a>
+      <a href="/blog" class="nav-item active">
+        <span class="icon">📖</span>
+        <span class="label">Reading</span>
+      </a>
+      <a href="/products" class="nav-item">
+        <span class="icon">🔍</span>
+        <span class="label">Explore</span>
+      </a>
+      <a href="/contact" class="nav-item">
+        <span class="icon">👤</span>
+        <span class="label">Profile</span>
+      </a>
+    </nav>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  .post-detail-container {
+    padding: 120px 0 60px;
+    background: white;
+  }
+
+  .narrow {
+    max-width: 720px;
+  }
+
+  .article-label-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .action-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .action-btn:hover {
+    color: var(--primary);
+  }
+
+  .post-hero {
+    margin-bottom: 2.5rem;
+  }
+
+  .post-hero img {
+    width: 100%;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .post-header-info {
+    margin-bottom: 3rem;
+  }
+
+  .meta-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-primary {
+    background: #2563eb;
+    color: white;
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .read-time {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 2rem;
+  }
+
+  .author-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .author-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .author-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .author-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1rem;
+  }
+
+  .post-date {
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+
+  .post-body {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #334155;
+    margin-bottom: 3rem;
+  }
+
+  .post-body :global(h2) {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin: 2.5rem 0 1.25rem;
+    color: #1e293b;
+  }
+
+  .post-body :global(p) {
+    margin-bottom: 1.5rem;
+  }
+
+  .post-body :global(ul) {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .post-body :global(li) {
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+
+  .post-body :global(li::before) {
+    content: "•";
+    color: #2563eb;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+  }
+
+  .post-body :global(blockquote) {
+    border-left: 4px solid #2563eb;
+    padding: 1.5rem 2rem;
+    background: #f8fafc;
+    border-radius: 0 1rem 1rem 0;
+    margin: 2.5rem 0;
+    font-style: italic;
+    color: #475569;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .tag {
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Related Section */
+  .related-section {
+    padding: 60px 0;
+    background: #fcfcfc;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    color: #1e293b;
+  }
+
+  .related-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .related-card {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+    text-decoration: none;
+  }
+
+  .related-card:hover {
+    transform: translateX(10px);
+  }
+
+  .rc-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .rc-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rc-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .rc-category {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #2563eb;
+    margin-bottom: 0.25rem;
+  }
+
+  .rc-content h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+  }
+
+  .rc-date {
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .view-all-box {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #64748b;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    width: 100%;
+  }
+
+  .btn-outline:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  /* Subscribe Box */
+  .subscribe-section {
+    padding: 60px 0 100px;
+  }
+
+  .subscribe-card {
+    background: #1d4ed8;
+    border-radius: 1.5rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: white;
+    box-shadow: 0 20px 40px rgba(29, 78, 216, 0.2);
+  }
+
+  .subscribe-card h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .subscribe-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+  }
+
+  .subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .subscribe-form input {
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .subscribe-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .subscribe-form button {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: none;
+    background: white;
+    color: #1d4ed8;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .subscribe-form button:hover {
+    transform: scale(1.02);
+  }
+
+  /* Mobile Bottom Nav */
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 0.75rem 0.25rem;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    justify-content: space-around;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-bottom-nav {
+      display: flex;
+    }
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #64748b;
+    text-decoration: none;
+    gap: 0.25rem;
+  }
+
+  .nav-item .icon {
+    font-size: 1.25rem;
+  }
+  .nav-item .label {
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+  .nav-item.active {
+    color: #2563eb;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,557 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import FeaturedProducts from "../../components/product/FeaturedProducts.astro";
+import { StoreService } from "../../services/store.service";
+import { API_BASE_URL } from "../../services/api";
+
+export async function getStaticPaths() {
+  const products = await StoreService.getProducts(100);
+  return products.map((product) => ({
+    params: { id: product.store_product_id.toString() },
+  }));
+}
+
+const { id } = Astro.params;
+console.log(id);
+
+if (!id) {
+  return Astro.redirect("/404");
+}
+
+const product = await StoreService.getProductById(Number(id));
+
+const getImageUrl = (imgId: string | null | undefined) => {
+  if (!imgId)
+    return "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=1200";
+  return `${API_BASE_URL}/assets/${imgId}`;
+};
+---
+
+<MainLayout title={`${product.name} | LUXE`}>
+  <!-- Minimal Header for Detail -->
+  <header class="detail-header">
+    <div class="container nav-wrap">
+      <a href="/products" class="back-btn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          ><line x1="19" y1="12" x2="5" y2="12"></line><polyline
+            points="12 19 5 12 12 5"></polyline></svg
+        >
+      </a>
+      <div class="title">DETALLES</div>
+      <div class="actions">
+        <button class="action-btn"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+            ></path></svg
+          ></button
+        >
+        <button class="action-btn"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"
+            ></circle><circle cx="18" cy="19" r="3"></circle><line
+              x1="8.59"
+              y1="13.51"
+              x2="15.42"
+              y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"
+            ></line></svg
+          ></button
+        >
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-viewer animate">
+      <div class="main-display">
+        <img src={getImageUrl(product.image)} alt={product.name} />
+        <div class="indicator-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="container gallery-container">
+        <div class="thumbnails">
+          <div class="thumb active">
+            <img src={getImageUrl(product.image)} />
+          </div>
+          <div class="thumb"></div>
+          <div class="thumb">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=200"
+            />
+          </div>
+          <div class="thumb"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-info-section">
+      <div class="container narrow">
+        <div class="status-badges animate">
+          <span class="badge model">NUEVO MODELO</span>
+          <span class="badge-stock">• EN STOCK</span>
+        </div>
+
+        <h1 class="animate">{product.name}</h1>
+
+        <div class="price-box animate">
+          <span class="current-price">${product.price.toFixed(2)}</span>
+          {
+            product.old_price && (
+              <span class="old-price">${product.old_price.toFixed(2)}</span>
+            )
+          }
+        </div>
+
+        <div class="description-wrap animate">
+          <h3>DESCRIPCIÓN</h3>
+          <p>{product.description}</p>
+          <button class="read-more">Leer más <span>↓</span></button>
+        </div>
+
+        <div class="info-grid animate">
+          <div class="info-card">
+            <span class="label">SKU</span>
+            <span class="value">{product.sku || "12345-LUXE"}</span>
+          </div>
+          <div class="info-card">
+            <span class="label">Categoría</span>
+            <span class="value">{product.category || "Premium"}</span>
+          </div>
+          <div class="info-card">
+            <span class="label">Garantía</span>
+            <span class="value">{product.warranty || "2 Años Oficial"}</span>
+          </div>
+          <div class="info-card">
+            <span class="label">Envío</span>
+            <span class="value green">{product.shipping || "Gratis hoy"}</span>
+          </div>
+        </div>
+
+        <div class="key-specs animate">
+          <h3>ESPECIFICACIONES CLAVE</h3>
+          <div class="spec-item">
+            <div class="spec-icon">⚡</div>
+            <div class="spec-text">
+              <strong>Rendimiento Extremo</strong>
+              <span>Optimizado para máxima velocidad</span>
+            </div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">🛡️</div>
+            <div class="spec-text">
+              <strong>Diseño Durable</strong>
+              <span>Materiales de alta resistencia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buy Bar -->
+    <div class="buy-bar">
+      <div class="container buy-wrap">
+        <div class="qty-selector">
+          <button>-</button>
+          <span>1</span>
+          <button>+</button>
+        </div>
+        <button class="add-to-cart-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"
+            ></circle><path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            ></path></svg
+          >
+          Añadir al Carrito
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  .detail-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 1000;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .nav-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .detail-header .title {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #64748b;
+    letter-spacing: 1px;
+  }
+
+  .back-btn,
+  .action-btn {
+    background: none;
+    border: none;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .product-viewer {
+    padding-top: 64px;
+    background: #f8fafc;
+  }
+
+  .main-display {
+    position: relative;
+    padding: 2rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .main-display img {
+    height: 380px;
+    max-width: 90%;
+    object-fit: contain;
+  }
+
+  .indicator-dots {
+    position: absolute;
+    bottom: 2rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+  }
+
+  .dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: #94a3b8;
+  }
+
+  .gallery-container {
+    padding-bottom: 2rem;
+  }
+
+  .thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .thumb {
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    background: #f1f5f9;
+    border: 2px solid transparent;
+    overflow: hidden;
+  }
+
+  .thumb.active {
+    border-color: #2563eb;
+    background: white;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-info-section {
+    padding: 2.5rem 0 120px;
+  }
+
+  .narrow {
+    max-width: 720px;
+  }
+
+  .status-badges {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .badge.model {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+  }
+
+  .badge-stock {
+    padding: 0.4rem 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .current-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2563eb;
+  }
+
+  .old-price {
+    font-size: 1.25rem;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+
+  .description-wrap h3 {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .description-wrap p {
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .read-more {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .info-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .info-card .label {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 700;
+  }
+
+  .info-card .value {
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .info-card .value.green {
+    color: #10b981;
+  }
+
+  .key-specs {
+    margin-top: 3rem;
+  }
+
+  .key-specs h3 {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+  }
+
+  .spec-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .spec-icon {
+    width: 40px;
+    height: 40px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  .spec-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spec-text strong {
+    color: #1e293b;
+    font-size: 0.95rem;
+  }
+  .spec-text span {
+    color: #64748b;
+    font-size: 0.85rem;
+  }
+
+  .buy-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 1.25rem 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+  }
+
+  .buy-wrap {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .qty-selector {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: 0.75rem;
+    padding: 0.25rem;
+  }
+
+  .qty-selector button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+  }
+
+  .qty-selector span {
+    padding: 0 1rem;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .add-to-cart-btn {
+    flex: 1;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .add-to-cart-btn:active {
+    transform: scale(0.98);
+  }
+
+  @media (min-width: 1024px) {
+    .product-viewer {
+      /* Desktop side-by-side styles could go here */
+    }
+  }
+</style>
